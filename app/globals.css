@@ -1954,3 +1954,22 @@ select:focus-visible {
   color: rgba(244, 240, 232, 0.38); font-size: 14px; cursor: not-allowed;
 }
 .coming-soon-label { color: rgba(244, 240, 232, 0.5); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+
+/* Story section (desktop): stack the three panels in one grid cell, so the box is as tall as the
+   tallest panel and the rule and caption always sit below the text, however it wraps. */
+.story-copy.is-sequenced {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 0;
+  padding-bottom: 64px;
+}
+.story-copy.is-sequenced > .eyebrow { grid-row: 1; }
+.story-copy.is-sequenced .story-panel {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  grid-row: 2;
+  grid-column: 1;
+}

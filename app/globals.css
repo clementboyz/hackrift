@@ -1929,3 +1929,19 @@ select:focus-visible {
 .listen-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .listen-row .listen-button,
 .demo-card .readback-copy .listen-row .listen-button { margin: 0; }
+
+/* English first: English text is larger than the stall owner's language.
+   The vendor language (Mandarin, Malay, Tamil) stays at 24px or more for the hawker. */
+.demo-card .question-english,
+.demo-card .answer-english,
+.demo-card .vendor-header-translation { color: var(--paper); font-weight: 600; }
+.demo-card .question-english { font-size: 28px; line-height: 1.35; }
+.demo-card .vendor-header-translation { font-size: 28px; line-height: 1.4; }
+.demo-card .answer-english { font-size: 26px; line-height: 1.25; }
+.demo-card .answer-option.is-selected .answer-english { color: var(--citron); }
+.demo-card .check-title-english { font-size: 32px; font-weight: 600; color: var(--paper); }
+.demo-card .question-chinese,
+.demo-card .answer-chinese,
+.demo-card .readback-question { font-size: 24px; font-weight: 500; }
+.demo-card .vendor-screen > h3,
+.demo-card .check-screen > h3 { font-size: 24px; font-weight: 500; }

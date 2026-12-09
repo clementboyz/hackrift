@@ -126,12 +126,14 @@ export default function AllergyBridgeExperience() {
             },
           });
 
+          // Each panel fades out before the next fades in, so two headlines never show at once.
           panels.forEach((panel, index) => {
-            sequence.to(panel, { autoAlpha: 1, y: 0, duration: 0.8 }, index);
+            if (index > 0) sequence.to(panel, { autoAlpha: 1, y: 0, duration: 0.3 }, index);
             if (index < panels.length - 1) {
-              sequence.to(panel, { autoAlpha: 0, y: -20, duration: 0.55 }, index + 0.82);
+              sequence.to(panel, { autoAlpha: 0, y: -20, duration: 0.25 }, index + 0.7);
             }
           });
+          sequence.to({}, { duration: 0.4 }); // hold the last panel before the section scrolls on
         } else {
           panels.forEach((panel) => {
             gsap.fromTo(

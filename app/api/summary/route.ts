@@ -1,0 +1,17 @@
+import {Answer,Question,TOPICS,OPTIONS,isLang,isOption,template,Lang} from '../../../lib/status';
+import {obj,text,verifyItem,hedges,banned,ModelValidationError} from '../../../lib/guardrails';
+import {callModel} from '../../../lib/llm';
+import {SUMMARY_PROMPT} from '../../../lib/prompts';
+export const runtime='nodejs';
+export async function POST(req:Request){
+ let id:string,lang:Lang,questions:Question[],answers:Answer[];
+ try{const raw=await req.text();if(raw.length>20000)throw Error();const b=obj(JSON.parse(raw)),lp=obj(b.language_pair),allergy=obj(b.allergy),dish=obj(b.dish);id=text(b.session_id,100);if(lp.diner!=='en'||!isLang(lp.vendor)||allergy.allergen!=='peanut'||allergy.strictness!=='trace')throw Error();lang=lp.vendor;text(dish.name_en,100);text(dish.name_vendor,100);if(!Array.isArray(b.questions)||b.questions.length!==3||!Array.isArray(b.answers)||b.answers.length>3)throw Error();
+ questions=TOPICS.map((topic,i)=>{const q=obj((b.questions as unknown[])[i]);if(q.id!==`q${i+1}`||q.topic!==topic)throw Error();const en=text(q.text_en,200),vendor=text(q.text_vendor,200);if(banned(en)||banned(vendor,lang))throw Error();return {id:q.id,topic,text_en:en,text_vendor:vendor,options:[...OPTIONS[topic]]};});
+ const map=new Map<string,Answer>();for(const rawA of b.answers){const a=obj(rawA),q=questions.find(q=>q.id===a.question_id);if(!q||map.has(q.id))throw Error();const option=a.option_id??null;if(option!==null&&!isOption(q.topic,option))throw Error();const note=a.note_original??null;if(note!==null&&(typeof note!=='string'||note.length>1000))throw Error();let history:Answer['history'];if(a.history!==undefined){if(!Array.isArray(a.history)||a.history.length>20)throw Error();history=a.history.map(h=>{const x=obj(h);if(!isOption(q.topic,x.option_id)||x.replaced_at_step!=='screen3_correction')throw Error();return {option_id:x.option_id,replaced_at_step:'screen3_correction'};});}map.set(q.id,{question_id:q.id,option_id:option as Answer['option_id'],note_original:note as string|null,history});}
+ answers=questions.map(q=>map.get(q.id)||{question_id:q.id,option_id:null,note_original:null});
+ }catch{return Response.json({error:'Invalid summary request'},{status:400});}
+ let items=questions.map((q,i)=>template(q,answers[i],lang,hedges(answers[i].note_original))),source:'model'|'backup'|'template'='template';
+ // Do not transmit session IDs, history, names or any other unnecessary fields.
+ try{const result=await callModel({system:SUMMARY_PROMPT,user:JSON.stringify({vendor_lang:lang,items:questions.map((q,i)=>({question:q,answer:{option_id:answers[i].option_id,note_original:answers[i].note_original},status:items[i].status,reference_output:{question_id:q.id,status:items[i].status,status_reason:items[i].status_reason??null,summary_en:items[i].summary_en,readback_vendor:items[i].readback_vendor,vendor_original:answers[i].note_original,translation_en:null}}))}),json:true},raw=>{if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new ModelValidationError('summary_object');const r=obj(raw);if(!Array.isArray(r.items)||r.items.length!==3)throw new ModelValidationError('summary_item_count');return questions.map((q,i)=>verifyItem((r.items as unknown[])[i],q,answers[i],lang));});items=result.value;source=result.source;}catch{/* deterministic fallback; original note remains untranslated */}
+ return Response.json({session_id:id,items,not_answered:items.filter(i=>i.status==='not_answered').map(i=>i.question_id),not_asked_en:['Cooking oil','Anything else on the plate'],source});
+}

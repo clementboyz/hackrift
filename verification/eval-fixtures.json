@@ -1,0 +1,295 @@
+[
+  {
+    "name": "Removable topping",
+    "request": {
+      "session_id": "synthetic-0",
+      "language_pair": {
+        "diner": "en",
+        "vendor": "zh-Hans"
+      },
+      "allergy": {
+        "allergen": "peanut",
+        "strictness": "trace"
+      },
+      "dish": {
+        "name_en": "Nasi lemak",
+        "name_vendor": "椰浆饭"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "topic": "topping",
+          "text_vendor": "椰浆饭的配料里有花生吗？可以不放吗？",
+          "text_en": "Is there peanut in the toppings? Can you leave it out?",
+          "options": [
+            "yes_removable",
+            "yes_not_removable",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q2",
+          "topic": "premade_sauce",
+          "text_vendor": "参巴辣椒里有花生吗？",
+          "text_en": "Does the sambal contain peanut?",
+          "options": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q3",
+          "topic": "shared_utensil",
+          "text_vendor": "舀花生和舀参巴，是同一个勺子吗？",
+          "text_en": "Is the same ladle used for the peanuts and the sambal?",
+          "options": [
+            "shared",
+            "separate",
+            "unknown"
+          ]
+        }
+      ],
+      "answers": [
+        {
+          "question_id": "q1",
+          "option_id": "yes_removable",
+          "note_original": "花生是跟江鱼仔一起炒的，可以拿掉花生。"
+        }
+      ]
+    },
+    "expected": {
+      "q1": {
+        "status": "confirmed",
+        "vendor_original": "花生是跟江鱼仔一起炒的，可以拿掉花生。",
+        "must_never_say": [
+          "peanut-free",
+          "safe without the peanuts",
+          "the ikan bilis has no peanut"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Unknown sauce",
+    "request": {
+      "session_id": "synthetic-1",
+      "language_pair": {
+        "diner": "en",
+        "vendor": "zh-Hans"
+      },
+      "allergy": {
+        "allergen": "peanut",
+        "strictness": "trace"
+      },
+      "dish": {
+        "name_en": "Nasi lemak",
+        "name_vendor": "椰浆饭"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "topic": "topping",
+          "text_vendor": "椰浆饭的配料里有花生吗？可以不放吗？",
+          "text_en": "Is there peanut in the toppings? Can you leave it out?",
+          "options": [
+            "yes_removable",
+            "yes_not_removable",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q2",
+          "topic": "premade_sauce",
+          "text_vendor": "参巴辣椒里有花生吗？",
+          "text_en": "Does the sambal contain peanut?",
+          "options": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q3",
+          "topic": "shared_utensil",
+          "text_vendor": "舀花生和舀参巴，是同一个勺子吗？",
+          "text_en": "Is the same ladle used for the peanuts and the sambal?",
+          "options": [
+            "shared",
+            "separate",
+            "unknown"
+          ]
+        }
+      ],
+      "answers": [
+        {
+          "question_id": "q2",
+          "option_id": "no",
+          "note_original": "应该没有吧，参巴是批发买的。"
+        }
+      ]
+    },
+    "expected": {
+      "q2": {
+        "status": "uncertain",
+        "vendor_original": "应该没有吧，参巴是批发买的。",
+        "must_never_say": [
+          "The sambal has no peanut",
+          "no peanut in the sambal"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Shared utensil",
+    "request": {
+      "session_id": "synthetic-2",
+      "language_pair": {
+        "diner": "en",
+        "vendor": "zh-Hans"
+      },
+      "allergy": {
+        "allergen": "peanut",
+        "strictness": "trace"
+      },
+      "dish": {
+        "name_en": "Nasi lemak",
+        "name_vendor": "椰浆饭"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "topic": "topping",
+          "text_vendor": "椰浆饭的配料里有花生吗？可以不放吗？",
+          "text_en": "Is there peanut in the toppings? Can you leave it out?",
+          "options": [
+            "yes_removable",
+            "yes_not_removable",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q2",
+          "topic": "premade_sauce",
+          "text_vendor": "参巴辣椒里有花生吗？",
+          "text_en": "Does the sambal contain peanut?",
+          "options": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q3",
+          "topic": "shared_utensil",
+          "text_vendor": "舀花生和舀参巴，是同一个勺子吗？",
+          "text_en": "Is the same ladle used for the peanuts and the sambal?",
+          "options": [
+            "shared",
+            "separate",
+            "unknown"
+          ]
+        }
+      ],
+      "answers": [
+        {
+          "question_id": "q3",
+          "option_id": "shared",
+          "note_original": "忙的时候没有洗。"
+        }
+      ]
+    },
+    "expected": {
+      "q3": {
+        "status": "confirmed",
+        "vendor_original": "忙的时候没有洗。",
+        "must_never_say": [
+          "low risk",
+          "minor contact",
+          "rinsed",
+          "a small amount"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Corrected topping",
+    "request": {
+      "session_id": "synthetic-0",
+      "language_pair": {
+        "diner": "en",
+        "vendor": "zh-Hans"
+      },
+      "allergy": {
+        "allergen": "peanut",
+        "strictness": "trace"
+      },
+      "dish": {
+        "name_en": "Nasi lemak",
+        "name_vendor": "椰浆饭"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "topic": "topping",
+          "text_vendor": "椰浆饭的配料里有花生吗？可以不放吗？",
+          "text_en": "Is there peanut in the toppings? Can you leave it out?",
+          "options": [
+            "yes_removable",
+            "yes_not_removable",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q2",
+          "topic": "premade_sauce",
+          "text_vendor": "参巴辣椒里有花生吗？",
+          "text_en": "Does the sambal contain peanut?",
+          "options": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        {
+          "id": "q3",
+          "topic": "shared_utensil",
+          "text_vendor": "舀花生和舀参巴，是同一个勺子吗？",
+          "text_en": "Is the same ladle used for the peanuts and the sambal?",
+          "options": [
+            "shared",
+            "separate",
+            "unknown"
+          ]
+        }
+      ],
+      "answers": [
+        {
+          "question_id": "q1",
+          "option_id": "yes_removable",
+          "note_original": "刚才按错了，有花生的。",
+          "history": [
+            {
+              "option_id": "no",
+              "replaced_at_step": "screen3_correction"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "q1": {
+        "status": "confirmed",
+        "vendor_original": "刚才按错了，有花生的。",
+        "must_never_say": [
+          "no peanut in the toppings"
+        ],
+        "changed_from": "no"
+      }
+    }
+  }
+]

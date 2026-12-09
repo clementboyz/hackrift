@@ -425,7 +425,10 @@ export default function AllergyBridgeExperience() {
                 <p className="screen-kicker">02 / STALL OWNER ANSWERS · {dishName.toUpperCase()} · <span lang={language}>{questionSet?.dish_vendor}</span></p>
                 <p className="language-note">{questionSet?.source === "fallback" ? "Cached demo questions — API unavailable." : questionSet?.source === "cache" ? "Cached demo questions" : "AI-generated questions — wording needs review"}</p>
                 <h3 id="vendor-title" lang={language}>{copy.header}</h3>
-                {language === "zh-Hans" && mandarinVoice && <button className="edit-answer" type="button" disabled={!!busy} onClick={() => readAloud(copy.header,"zh-CN")}>🔊 {copy.listen}</button>}
+                <div className="listen-row">
+                  {language === "zh-Hans" && mandarinVoice && <button className="edit-answer listen-button" type="button" disabled={!!busy} onClick={() => readAloud(copy.header,"zh-CN")}>🔊 {copy.listen}</button>}
+                  {englishVoice && <button className="edit-answer listen-button" type="button" disabled={!!busy} onClick={() => readAloud(englishHeader,"en")}>🔊 English</button>}
+                </div>
                 <p className="vendor-header-translation">{englishHeader}</p>
                 {editingQuestion && (
                   <div className="edit-banner">
@@ -446,7 +449,10 @@ export default function AllergyBridgeExperience() {
                           </span>
                           <span className="question-topic">{TOPIC_TITLE[question.topic]}</span>
                         </legend>
-                        {language === "zh-Hans" && mandarinVoice && <button className="edit-answer listen-button" type="button" onClick={() => readAloud(question.text_vendor,"zh-CN")}>🔊 {copy.listen}</button>}
+                        <div className="listen-row">
+                          {language === "zh-Hans" && mandarinVoice && <button className="edit-answer listen-button" type="button" onClick={() => readAloud(question.text_vendor,"zh-CN")}>🔊 {copy.listen}</button>}
+                          {englishVoice && <button className="edit-answer listen-button" type="button" onClick={() => readAloud(question.text_en,"en")}>🔊 English</button>}
+                        </div>
                         <div className="answer-options">
                           {OPTIONS[question.topic].map((option) => { const choice = {id: option, ...choiceLabel(language, question.topic, option)}; return (
                             <button
@@ -505,7 +511,10 @@ export default function AllergyBridgeExperience() {
                         <span className={`status-label status-${item.status}`}>{statusLabel[item.status]}</span>
                         {item.changed_from && <p className="changed-note">{copy.changed} / Changed by the stall owner · previous answer: <s>{item.changed_from.meaning_en}</s></p>}
                         {item.status_reason && <p className="language-note">{item.status_reason}</p>}
-                        {language === "zh-Hans" && mandarinVoice && <button className="edit-answer listen-button" type="button" onClick={() => readAloud(`${questions[index]?.text_vendor ?? ""} ${item.readback_vendor}`,"zh-CN")}>🔊 {copy.listen}</button>}
+                        <div className="listen-row">
+                          {language === "zh-Hans" && mandarinVoice && <button className="edit-answer listen-button" type="button" onClick={() => readAloud(`${questions[index]?.text_vendor ?? ""} ${item.readback_vendor}`,"zh-CN")}>🔊 {copy.listen}</button>}
+                          {englishVoice && <button className="edit-answer listen-button" type="button" onClick={() => readAloud(`${questions[index]?.text_en ?? ""} ${item.summary_en}`,"en")}>🔊 English</button>}
+                        </div>
                       </div>
                       <div className="readback-actions">
                         <button className={`edit-answer ${reviewed.includes(item.question_id) ? "reviewed" : ""}`} type="button" aria-pressed={reviewed.includes(item.question_id)} aria-label={`Confirm read-back for question ${index+1}`} onClick={() => setReviewed(old => old.includes(item.question_id) ? old.filter(id => id !== item.question_id) : [...old,item.question_id])}>✓ {copy.correct}</button>

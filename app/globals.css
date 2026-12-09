@@ -1924,3 +1924,8 @@ select:focus-visible {
   .demo-card .readback-actions .edit-answer { flex: 0 1 auto; }
   .demo-card .answer-option { overflow-wrap: anywhere; }
 }
+
+/* Read-aloud: Mandarin and English buttons side by side. */
+.listen-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.listen-row .listen-button,
+.demo-card .readback-copy .listen-row .listen-button { margin: 0; }

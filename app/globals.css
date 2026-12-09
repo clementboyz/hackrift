@@ -1945,3 +1945,12 @@ select:focus-visible {
 .demo-card .readback-question { font-size: 24px; font-weight: 500; }
 .demo-card .vendor-screen > h3,
 .demo-card .check-screen > h3 { font-size: 24px; font-weight: 500; }
+
+/* Screen 1: other allergens shown greyed out until they are supported (AGENTS.md section 6). */
+.coming-soon-allergens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.coming-soon-chip {
+  min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px;
+  border: 1px dashed rgba(244, 240, 232, 0.22); border-radius: 999px;
+  color: rgba(244, 240, 232, 0.38); font-size: 14px; cursor: not-allowed;
+}
+.coming-soon-label { color: rgba(244, 240, 232, 0.5); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }

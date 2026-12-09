@@ -379,6 +379,12 @@ export default function AllergyBridgeExperience() {
                   <span>Peanut</span>
                   <span className="locked-allergen">Supported</span>
                 </div>
+                <div className="coming-soon-allergens" aria-label="Other allergens are coming soon">
+                  {["Shellfish", "Egg", "Milk", "Tree nuts"].map(name => (
+                    <span key={name} className="coming-soon-chip" aria-disabled="true">{name}</span>
+                  ))}
+                  <span className="coming-soon-label">Coming soon</span>
+                </div>
                 <p className="field-label">STRICTNESS</p>
                 <div className="strictness-option">
                   <span className="radio-dot" aria-hidden="true" />
